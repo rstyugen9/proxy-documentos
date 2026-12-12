@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 760" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5">
+  <defs>
+    <marker id="f" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#222"/></marker>
+    <marker id="r" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#222" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="940" height="760" fill="#fff"/>
+  <text x="470" y="26" text-anchor="middle" font-size="17" font-weight="bold">Diagrama de secuencia - Lectura de documento con Proxy</text>
+
+  <!-- Participantes -->
+  <rect x="40" y="45" width="140" height="34" fill="#eef3ff" stroke="#222"/><text x="110" y="67" text-anchor="middle" font-weight="bold">:Principal</text>
+  <rect x="270" y="45" width="160" height="34" fill="#fdeaea" stroke="#222"/><text x="350" y="67" text-anchor="middle" font-weight="bold">:DocumentoProxy</text>
+  <rect x="520" y="45" width="160" height="34" fill="#f1ecfb" stroke="#222"/><text x="600" y="67" text-anchor="middle" font-weight="bold">:PoliticaAcceso</text>
+  <rect x="770" y="45" width="140" height="34" fill="#e9f7ec" stroke="#222"/><text x="840" y="67" text-anchor="middle" font-weight="bold">:DocumentoReal</text>
+
+  <g stroke="#888" stroke-dasharray="5 5">
+    <line x1="110" y1="79" x2="110" y2="740"/><line x1="350" y1="79" x2="350" y2="740"/>
+    <line x1="600" y1="79" x2="600" y2="740"/><line x1="840" y1="79" x2="840" y2="740"/>
+  </g>
+
+  <!-- Escenario 1: denegada -->
+  <rect x="25" y="100" width="905" height="150" fill="none" stroke="#222"/>
+  <rect x="25" y="100" width="260" height="20" fill="#ddd" stroke="#222"/>
+  <text x="32" y="115" font-weight="bold">Escenario 1: invitado (denegado)</text>
+  <line x1="110" y1="145" x2="350" y2="145" stroke="#222" marker-end="url(#f)"/>
+  <text x="120" y="139">leer(invitado)</text>
+  <line x1="350" y1="172" x2="600" y2="172" stroke="#222" marker-end="url(#f)"/>
+  <text x="360" y="166">permite(invitado)</text>
+  <line x1="600" y1="195" x2="350" y2="195" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="440" y="189">false</text>
+  <text x="365" y="214" fill="#b00">[Proxy] ACCESO DENEGADO (no se crea DocumentoReal)</text>
+  <line x1="350" y1="235" x2="110" y2="235" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="170" y="229">null</text>
+
+  <!-- Escenario 2: primera lectura -->
+  <rect x="25" y="270" width="905" height="235" fill="none" stroke="#222"/>
+  <rect x="25" y="270" width="380" height="20" fill="#ddd" stroke="#222"/>
+  <text x="32" y="285" font-weight="bold">Escenario 2: docente (permitido, carga diferida)</text>
+  <line x1="110" y1="315" x2="350" y2="315" stroke="#222" marker-end="url(#f)"/>
+  <text x="120" y="309">leer(docente)</text>
+  <line x1="350" y1="342" x2="600" y2="342" stroke="#222" marker-end="url(#f)"/>
+  <text x="360" y="336">permite(docente)</text>
+  <line x1="600" y1="365" x2="350" y2="365" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="440" y="359">true</text>
+  <text x="365" y="388" fill="#060">[documentoReal == null]</text>
+  <line x1="350" y1="410" x2="840" y2="410" stroke="#222" marker-end="url(#f)"/>
+  <text x="520" y="404">«create» DocumentoReal(titulo)  (operación costosa)</text>
+  <line x1="350" y1="437" x2="840" y2="437" stroke="#222" marker-end="url(#f)"/>
+  <text x="520" y="431">leer(docente)</text>
+  <line x1="840" y1="462" x2="350" y2="462" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="520" y="456">contenido</text>
+  <line x1="350" y1="490" x2="110" y2="490" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="170" y="484">contenido</text>
+
+  <!-- Escenario 3: reutilizacion -->
+  <rect x="25" y="525" width="905" height="205" fill="none" stroke="#222"/>
+  <rect x="25" y="525" width="420" height="20" fill="#ddd" stroke="#222"/>
+  <text x="32" y="540" font-weight="bold">Escenario 3: administrador (permitido, reutilización)</text>
+  <line x1="110" y1="568" x2="350" y2="568" stroke="#222" marker-end="url(#f)"/>
+  <text x="120" y="562">leer(administrador)</text>
+  <line x1="350" y1="594" x2="600" y2="594" stroke="#222" marker-end="url(#f)"/>
+  <text x="360" y="588">permite(administrador)</text>
+  <line x1="600" y1="616" x2="350" y2="616" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="440" y="610">true</text>
+  <text x="365" y="639" fill="#060">[documentoReal != null] se reutiliza, no se vuelve a crear</text>
+  <line x1="350" y1="660" x2="840" y2="660" stroke="#222" marker-end="url(#f)"/>
+  <text x="520" y="654">leer(administrador)</text>
+  <line x1="840" y1="685" x2="350" y2="685" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="520" y="679">contenido</text>
+  <line x1="350" y1="712" x2="110" y2="712" stroke="#222" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="170" y="706">contenido</text>
+</svg>

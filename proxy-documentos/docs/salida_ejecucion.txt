@@ -1,0 +1,23 @@
+=== Documento creado a través del proxy ===
+¿Documento real cargado? false
+
+--- 1. Solicitud DENEGADA (no se debe cargar el recurso) ---
+   Luis solicita leer el documento.
+   [Proxy] ACCESO DENEGADO a Luis (INVITADO): se requiere rol DOCENTE o superior.
+   Resultado: sin acceso
+¿Documento real cargado? false
+
+--- 2. Solicitud PERMITIDA (carga diferida) ---
+   Marta solicita leer el documento.
+   [Proxy] Acceso autorizado a Marta (DOCENTE).
+   [Proxy] Primera lectura autorizada: se crea el documento real.
+   [DocumentoReal] Cargando 'Reglamento académico 2026' (operación costosa)...
+   [DocumentoReal] Carga terminada.
+   Resultado: Contenido confidencial del documento 'Reglamento académico 2026'.
+¿Documento real cargado? true
+
+--- 3. Solicitud PERMITIDA (reutiliza el recurso) ---
+   Carlos solicita leer el documento.
+   [Proxy] Acceso autorizado a Carlos (ADMINISTRADOR).
+   [Proxy] Se reutiliza el documento real ya cargado.
+   Resultado: Contenido confidencial del documento 'Reglamento académico 2026'.
